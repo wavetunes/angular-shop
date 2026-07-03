@@ -1,0 +1,39 @@
+@if (product) {
+  <div class="product-detail">
+    <div class="image">
+      <img [src]="selectedImage" [alt]="product.title">
+
+      @if (product.images.length > 1) {
+        <div class="thumbnails">
+          @for (img of product.images; track img) {
+            <img
+              [src]="img"
+              [alt]="product.title"
+              [class.active]="img === selectedImage"
+              (click)="selectImage(img)">
+          }
+        </div>
+      }
+    </div>
+
+    <div class="info">
+      <div class="title-row">
+        <h1>{{ product.title }}</h1>
+        <button class="favorite-btn" (click)="toggleFavorite(product)">
+          <i class="fa-solid fa-heart" [class.active]="isFavorite(product.id)"></i>
+        </button>
+      </div>
+      <p class="price">{{ product.price }}$</p>
+      <p class="rating">{{ product.rating }} ⭐</p>
+      <p class="description">{{ product.description }}</p>
+
+      <div class="quantity">
+        <button (click)="decreaseQuantity()">−</button>
+        <span>{{ quantity }}</span>
+        <button (click)="increaseQuantity()">+</button>
+      </div>
+
+      <button class="btn" (click)="addToCart()">Add to cart</button>
+    </div>
+  </div>
+}

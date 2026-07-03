@@ -1,0 +1,17 @@
+<h2 mat-dialog-title>Confirm</h2>
+
+<mat-dialog-content>
+  <div class="dialog-product">
+    <img [src]="data.product.thumbnail" [alt]="data.product.title">
+    <div>
+      <p class="title">{{ data.product.title }}</p>
+      <p class="price">{{ data.product.price }}$</p>
+    </div>
+  </div>
+  <p class="message">{{ data.message }}</p>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">No</button>
+  <button mat-raised-button color="primary" (click)="onConfirm()">Yes</button>
+</mat-dialog-actions>

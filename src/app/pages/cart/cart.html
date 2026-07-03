@@ -1,0 +1,20 @@
+@if (items.length === 0) {
+  <p class="empty">Your cart is empty</p>
+} @else {
+  <div class="cart">
+    @for (item of items; track item.id) {
+      <div class="cart-item">
+        <img [src]="item.thumbnail" [alt]="item.title">
+        <p class="title">{{ item.title }}</p>
+        <p class="price">{{ item.price }}$</p>
+        <p class="quantity">{{ item.quantity }}</p>
+        <button (click)="removeFromCart(item)">Delete</button>
+      </div>
+    }
+
+    <div class="checkout">
+      <p class="total">Total: {{ totalPrice }}$</p>
+      <button (click)="goToCheckout()">Place an order</button>
+    </div>
+  </div>
+}

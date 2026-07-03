@@ -1,0 +1,47 @@
+<header class="navbar">
+
+  <div class="navbar-left">
+    <a routerLink="/" class="logo">
+      DEBERISON <i class="fa-solid fa-bag-shopping"></i>
+    </a>
+    <a routerLink="/catalog" class="catalog-link">Catalog</a>
+
+  </div>
+
+  <div class="navbar-search">
+    <input
+      [formControl]="searchControl"
+      (keyup.enter)="onSearch()"
+      placeholder="Search products..."
+      class="inp">
+    <button (click)="onSearch()" class="btn">
+      Search
+    </button>
+  </div>
+
+  <div class="navbar-right">
+    @if (currentUser) {
+      <div class="user-menu">
+        <img [src]="currentUser.image" [alt]="currentUser.username" class="user-avatar">
+        <span class="user-name">{{ currentUser.username }}</span>
+        <button (click)="logout()" class="logout-btn">Logout</button>
+      </div>
+    } @else {
+      <a routerLink="/login" class="login-link">Login</a>
+    }
+    <a routerLink="/favorites" class="favorites-link">
+      <i class="fa-solid fa-heart"></i>
+      @if (totalFavorites > 0) {
+        <span class="favorites-quantity">{{ totalFavorites }}</span>
+      }
+    </a>
+
+    <a routerLink="/cart" class="cart-link">
+      <i class="fa-solid fa-cart-shopping"></i>
+      @if (totalItems > 0) {
+        <span class="cart-quantity">{{ totalItems }}</span>
+      }
+    </a>
+  </div>
+
+</header>

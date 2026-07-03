@@ -1,0 +1,20 @@
+<div class="register-page">
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <h1>Register</h1>
+
+    <input formControlName="firstName" placeholder="First name" class="inp">
+    <input formControlName="lastName" placeholder="Last name" class="inp">
+    <input formControlName="email" placeholder="Email" class="inp">
+    <input formControlName="username" placeholder="Username" class="inp">
+    <input formControlName="password" type="password" placeholder="Password" class="inp">
+    <input formControlName="confirmPassword" type="password" placeholder="Confirm password" class="inp">
+
+    @if (registerForm.errors?.['passwordsMismatch'] && registerForm.get('confirmPassword')?.touched) {
+      <p class="error">Passwords do not match</p>
+    }
+
+    <button type="submit" class="btn" [disabled]="registerForm.invalid">Register</button>
+
+    <p class="switch">Already have an account? <a routerLink="/login">Login</a></p>
+  </form>
+</div>

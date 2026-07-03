@@ -1,0 +1,54 @@
+.register-page {
+  display: flex;
+  justify-content: center;
+  padding: 80px 20px;
+
+  form {
+    width: 100%;
+    max-width: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  h1 {
+    margin: 0 0 16px;
+    text-align: center;
+  }
+
+  .inp {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  .btn {
+    padding: 12px;
+    background-color: #1a1a1a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+
+    &:hover:not(:disabled) {
+      background-color: #e63946;
+    }
+
+    &:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+  }
+
+  .switch {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 8px;
+
+    a {
+      color: #e50914;
+    }
+  }
+}

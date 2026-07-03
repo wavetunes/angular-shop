@@ -1,0 +1,12 @@
+<aside class="sidebar">
+  <h3>Категорії</h3>
+  <ul>
+    @for (cat of categories; track cat.slug) {
+      <li>
+        <a [routerLink]="['/catalog', cat.slug]" routerLinkActive="active">
+          {{ cat.name }}
+        </a>
+      </li>
+    }
+  </ul>
+</aside>

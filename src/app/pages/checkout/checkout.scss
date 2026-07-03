@@ -1,0 +1,46 @@
+mat-stepper {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 32px;
+  display: block;
+}
+
+mat-step {
+  h3 {
+    font-size: 18px;
+    color: #1a1a1a;
+    margin: 24px 0 12px;
+  }
+
+  p {
+    font-size: 15px;
+    color: #444;
+    margin: 6px 0;
+  }
+}
+
+mat-form-field {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  background-color: #fafafa;
+  border-radius: 12px;
+  margin-bottom: 12px;
+
+  img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+  }
+}
+
+button {
+  margin-right: 12px;
+  margin-top: 16px;
+}

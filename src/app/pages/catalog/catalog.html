@@ -1,0 +1,35 @@
+<div class="catalog">
+  <div class="catalog-body">
+    <app-sidebar></app-sidebar>
+    @if (products.length === 0) {
+      <div class="no-results">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <h3>No results</h3>
+        <p>Try change your request or choose another category</p>
+      </div>
+    } @else {
+      <div class="products-grid">
+        @for (item of products; track item.id) {
+          <div class="product-card">
+            <button class="favorite-btn" (click)="toggleFavorite(item); $event.preventDefault()">
+              <i class="fa-solid fa-heart" [class.active]="isFavorite(item.id)"></i>
+            </button>
+            <a [routerLink]="['/catalog', item.category, 'product', item.id]">
+              <img [src]="item.thumbnail" [alt]="item.title">
+              <h3>{{ item.title }}</h3>
+              <p class="price">{{ item.price }}$</p>
+              <p class="rating">{{ item.rating }} ⭐</p>
+            </a>
+            <button (click)="addToCart(item); $event.preventDefault()">Add to cart</button>
+          </div>
+        }
+      </div>
+    }
+   </div>
+
+  <div class="pagination">
+    <button (click)="prevPage()" [disabled]="currentPage === 1">Back</button>
+    <p>{{ currentPage }} / {{ totalPages }}</p>
+    <button (click)="nextPage()" [disabled]="currentPage === totalPages">Next</button>
+  </div>
+</div>

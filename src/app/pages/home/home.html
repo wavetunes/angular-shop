@@ -1,0 +1,7 @@
+<div class="categories">
+  @for (cat of categories; track cat) {
+    <a [routerLink]="['/catalog', cat.slug]" class="card">
+      <h3>{{ cat.name }}</h3>
+    </a>
+  }
+</div>
