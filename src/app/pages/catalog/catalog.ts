@@ -10,10 +10,11 @@ import { combineLatest } from 'rxjs';
 import { FavoritesService } from '../../services/favorites';
 import { MatDialog } from '@angular/material/dialog';
 import { ConfirmDialog, ConfirmDialogData } from '../../components/confirm-dialog/confirm-dialog';
+import { AdBanner } from '../../components/ad-banner/ad-banner';
 
 @Component({
   selector: 'app-catalog',
-  imports: [RouterLink, Sidebar],
+  imports: [RouterLink, Sidebar, AdBanner],
   templateUrl: './catalog.html',
   styleUrl: './catalog.scss',
 })
